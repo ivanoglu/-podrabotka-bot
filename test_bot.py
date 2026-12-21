@@ -24,6 +24,22 @@ class Flow(unittest.TestCase):
     def submit(self):
         self.send("Взять №2", "Сдать работу", "Когда и сколько спишут?")
 
+    def test_help_before_task(self):
+        help_text = self.send("/help")
+        for phrase in ("Найти задание", "Взять №", "Сдать работу", "Мои результаты",
+                       "ДЕМО", "Условные суммы", "без выплат"):
+            self.assertIn(phrase, help_text)
+        self.assertIn("Сколько минут", self.send("Найти задание"))
+
+    def test_help_while_entering_answer(self):
+        reply = self.send("Взять №2", "Сдать работу", "/help")
+        self.assertIn("Сдать работу", reply)
+        answer = "Готовый результат работы"
+        self.assertIn("Отправлено", self.send(answer))
+        queued = self.send("/queue", uid=9)
+        self.assertIn("№2", queued)
+        self.assertIn(answer, queued)
+
     def test_filter(self):
         r = self.send("/start", "Найти задание", "30", "100")
         self.assertIn("№2", r)
