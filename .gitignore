@@ -4,3 +4,10 @@
 __pycache__/
 .venv/
 *.log
+
+*.dpapi
+*.bak
+*.lock
+*.flag
+*.partial
+*.sqlite*
